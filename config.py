@@ -1,0 +1,12 @@
+Общие настройки игры Fruit Ninja
+
+WIDTH = 600
+HEIGHT = 800
+FPS = 60
+GRAVITY = 1800
+MAX_MISSES = 3
+
+BACKGROUND = (237, 247, 248)
+DARK = (30, 65, 69)
+ACCENT = (245, 112, 82)
+WHITE = (255, 255, 255)
