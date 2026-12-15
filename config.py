@@ -1,4 +1,4 @@
-Общие настройки игры Fruit Ninja
+
 
 WIDTH = 600
 HEIGHT = 800
