@@ -32,8 +32,11 @@ class Game:
             for event in pygame.event.get():
                 if event.type == pygame.QUIT:
                     running = False
-                elif event.type == pygame.KEYDOWN and event.key == pygame.K_SPACE:
-                    self.state = "playing"
+                elif event.type == pygame.KEYDOWN:
+                    if event.key == pygame.K_ESCAPE:
+                        running = False
+                    elif event.key == pygame.K_SPACE:
+                        self.state = "playing"
 
             self.screen.fill(BACKGROUND)
 
@@ -45,6 +48,14 @@ class Game:
                 self.draw_text(
                     "Пробел — начать", self.text_font, ACCENT,
                     (WIDTH // 2, HEIGHT // 2 + 35),
+                )
+                self.draw_text(
+                    "Касайся фруктов курсором", self.text_font, DARK,
+                    (WIDTH // 2, HEIGHT // 2 + 80),
+                )
+                self.draw_text(
+                    "Esc — выход", self.text_font, DARK,
+                    (WIDTH // 2, HEIGHT // 2 + 120),
                 )
             else:
                 self.draw_text(
