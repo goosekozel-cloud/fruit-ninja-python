@@ -1,6 +1,8 @@
+import random
+
 import pygame
 
-from config import ACCENT, BACKGROUND, DARK, FPS, HEIGHT, MAX_MISSES, WHITE, WIDTH
+from config import ACCENT, BACKGROUND, DARK, FPS, GRAVITY, HEIGHT, MAX_MISSES, WHITE, WIDTH
 
 
 class Game:
@@ -14,11 +16,25 @@ class Game:
         self.state = "start"
         self.score = 0
         self.misses = 0
+        self.bomb = pygame.Rect(0, 0, 40, 40)
+
+    def reset_bomb(self) -> None:
+        self.bomb.center = (random.randint(60, WIDTH - 60), HEIGHT + 30)
+        self.bomb_speed = -1500
 
     def start_game(self) -> None:
         self.score = 0
         self.misses = 0
+        self.reset_bomb()
         self.state = "playing"
+
+    def update(self, dt: float) -> None:
+        self.bomb.y += round(self.bomb_speed * dt)
+        self.bomb_speed += GRAVITY * dt
+        if self.bomb.collidepoint(pygame.mouse.get_pos()):
+            self.state = "over"
+        elif self.bomb.top > HEIGHT and self.bomb_speed > 0:
+            self.reset_bomb()
 
     def draw_text(
         self,
@@ -50,7 +66,7 @@ class Game:
                 "Esc — выход", self.text_font, DARK,
                 (WIDTH // 2, HEIGHT // 2 + 120),
             )
-        else:
+        elif self.state == "playing":
             pygame.draw.rect(self.screen, DARK, (0, 0, WIDTH, 90))
             self.draw_text(
                 f"Счёт: {self.score}", self.text_font, WHITE, (100, 45),
@@ -59,8 +75,10 @@ class Game:
                 f"Промахи: {self.misses}/{MAX_MISSES}",
                 self.text_font, WHITE, (WIDTH - 130, 45),
             )
+            pygame.draw.circle(self.screen, (20, 20, 20), self.bomb.center, 20)
+        else:
             self.draw_text(
-                "Игра началась", self.text_font, DARK,
+                "Игра окончена. Пробел — заново", self.text_font, DARK,
                 (WIDTH // 2, HEIGHT // 2),
             )
 
@@ -68,7 +86,7 @@ class Game:
         running = True
 
         while running:
-            self.clock.tick(FPS)
+            dt = self.clock.tick(FPS) / 1000
 
             for event in pygame.event.get():
                 if event.type == pygame.QUIT:
@@ -79,6 +97,8 @@ class Game:
                     elif event.key == pygame.K_SPACE and self.state != "playing":
                         self.start_game()
 
+            if self.state == "playing":
+                self.update(dt)
             self.draw()
             pygame.display.flip()
 
