@@ -8,7 +8,7 @@ from config import GRAVITY, HEIGHT, WIDTH
 
 
 class Fruit:
-
+    """Положение, скорость и состояние одного фрукта."""
 
     def __init__(
         self,
