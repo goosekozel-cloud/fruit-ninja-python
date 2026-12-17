@@ -23,6 +23,13 @@ class FruitTests(unittest.TestCase):
         self.assertAlmostEqual(self.fruit.x, 125)
         self.assertAlmostEqual(self.fruit.y, 50)
 
+    def test_touch_outside_does_not_cut(self) -> None:
+        self.fruit.x = 100
+        self.fruit.y = 100
+
+        self.assertFalse(self.fruit.touch((0, 0)))
+        self.assertFalse(self.fruit.cut)
+
     def test_touch_counts_only_once(self) -> None:
         self.fruit.x = 100
         self.fruit.y = 100
