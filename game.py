@@ -12,6 +12,13 @@ class Game:
         self.title_font = pygame.font.SysFont("arial", 50, bold=True)
         self.text_font = pygame.font.SysFont("arial", 26)
         self.state = "start"
+        self.score = 0
+        self.misses = 0
+
+    def start_game(self) -> None:
+        self.score = 0
+        self.misses = 0
+        self.state = "playing"
 
     def draw_text(
         self,
@@ -35,8 +42,8 @@ class Game:
                 elif event.type == pygame.KEYDOWN:
                     if event.key == pygame.K_ESCAPE:
                         running = False
-                    elif event.key == pygame.K_SPACE:
-                        self.state = "playing"
+                    elif event.key == pygame.K_SPACE and self.state != "playing":
+                        self.start_game()
 
             self.screen.fill(BACKGROUND)
 
